@@ -21,12 +21,50 @@ header::after{content:"";position:absolute;bottom:0;width:100%;height:2px;backgr
 
 .section{padding:40px 20px}
 
+h2{
+font-family:'Noto Serif JP';
+border-left:4px solid #ff6600;
+padding-left:10px;
+}
+
+/* 人気メニュー */
+.menu-top{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.card{
+display:flex;
+gap:10px;
+background:#222;
+padding:10px;
+border-radius:10px;
+align-items:center;
+}
+
+.card img{
+width:100px;
+height:80px;
+object-fit:cover;
+border-radius:8px;
+}
+
+/* メニュー一覧 */
+.menu-list{
+background:#1a1a1a;
+padding:15px;
+border-radius:10px;
+line-height:2;
+margin-top:20px;
+}
+
+/* ギャラリー */
 .grid{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:10px
 }
-
 .grid img{
 width:100%;
 border-radius:10px;
@@ -49,14 +87,13 @@ max-width:90%;
 max-height:90%;
 }
 
-/* メニュー */
-.menu-list{
-background:#1a1a1a;
-padding:15px;
-border-radius:10px;
-line-height:2;
+footer{
+background:#000;
+padding:20px;
+text-align:center;
+font-size:12px;
+color:#aaa;
 }
-
 </style>
 </head>
 
@@ -67,21 +104,50 @@ line-height:2;
 <div class="logo-sub">中華酒楽食堂</div>
 </header>
 
+<!-- 人気メニュー（写真付き） -->
 <section class="section">
 <h2>人気メニュー</h2>
 
+<div class="menu-top">
+
+<div class="card">
+<img src="https://picsum.photos/200/150?fried">
+<div>
+<h3>油淋鶏</h3>
+<p>香味ダレがクセになる</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/200/150?rice">
+<div>
+<h3>黒チャーハン</h3>
+<p>コクと香ばしさが特徴</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/200/150?dumpling">
+<div>
+<h3>焼き餃子</h3>
+<p>肉汁たっぷり</p>
+</div>
+</div>
+
+</div>
+
+<!-- メニュー一覧 -->
 <div class="menu-list">
-・油淋鶏<br>
-・黒チャーハン<br>
-・焼き餃子<br>
 ・麻婆豆腐<br>
 ・エビチリ<br>
 ・青椒肉絲<br>
 ・回鍋肉<br>
+・中華そば<br>
 </div>
 
 </section>
 
+<!-- ギャラリー -->
 <section class="section">
 <h2>料理・店内</h2>
 
@@ -90,9 +156,24 @@ line-height:2;
 <img src="https://picsum.photos/400/300?2" onclick="openModal(this)">
 <img src="https://picsum.photos/400/300?3" onclick="openModal(this)">
 <img src="https://picsum.photos/400/300?4" onclick="openModal(this)">
-<img src="https://picsum.photos/400/300?5" onclick="openModal(this)">
-<img src="https://picsum.photos/400/300?6" onclick="openModal(this)">
 </div>
+
+</section>
+
+<!-- アクセス（復活） -->
+<section class="section">
+<h2>アクセス</h2>
+
+<iframe
+src="https://www.google.com/maps?q=杭全&output=embed"
+width="100%"
+height="300"
+style="border:0;border-radius:10px;"
+loading="lazy">
+</iframe>
+
+<p>営業時間：17:00〜23:00</p>
+<p>定休日：水曜</p>
 
 </section>
 
@@ -110,6 +191,10 @@ function closeModal(){
 document.getElementById("modal").style.display="none";
 }
 </script>
+
+<footer>
+※営業用デモサイト
+</footer>
 
 </body>
 </html>
