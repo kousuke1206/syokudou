@@ -17,21 +17,17 @@ body{
   align-items:center;
 }
 
-/* ===== 共通幅 ===== */
 .section, header, footer{
   width:100%;
   max-width:600px;
 }
 
-/* ===== ヘッダー ===== */
 header{
   background:linear-gradient(90deg,#7a0000,#b30000);
   padding:20px;
   text-align:center;
 }
-.logo{font-family:'Noto Serif JP';font-size:26px}
 
-/* ===== セクション ===== */
 .section{
   padding:40px 15px;
 }
@@ -41,10 +37,8 @@ h2{
   padding-left:10px;
 }
 
-/* ===== カード ===== */
+/* カード */
 .card{
-  display:flex;
-  gap:10px;
   background:#222;
   padding:15px;
   border-radius:10px;
@@ -52,14 +46,13 @@ h2{
 }
 
 .card img{
-  width:100px;
-  height:80px;
-  object-fit:cover;
-  border-radius:8px;
+  width:100%;
+  border-radius:10px;
+  margin-bottom:10px;
   cursor:pointer;
 }
 
-/* ===== ギャラリー ===== */
+/* グリッド */
 .grid{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -71,7 +64,27 @@ h2{
   cursor:pointer;
 }
 
-/* ===== モーダル ===== */
+/* 求人 */
+.job{
+  background:#1a1a1a;
+  padding:15px;
+  border-radius:10px;
+  line-height:2;
+}
+
+/* 電話 */
+.tel-btn{
+  display:block;
+  text-align:center;
+  background:#ff6600;
+  padding:15px;
+  margin-top:20px;
+  border-radius:10px;
+  color:#fff;
+  text-decoration:none;
+}
+
+/* モーダル */
 .modal{
   display:none;
   position:fixed;
@@ -86,42 +99,17 @@ h2{
   max-height:90%;
 }
 
-/* ===== 求人 ===== */
-.job{
-  background:#1a1a1a;
-  padding:15px;
-  border-radius:10px;
-  line-height:2;
-}
-
-/* ===== 電話ボタン ===== */
-.tel-btn{
-  display:block;
-  text-align:center;
-  background:#ff6600;
-  padding:15px;
-  margin-top:20px;
-  border-radius:10px;
-  color:#fff;
-  text-decoration:none;
-  font-weight:bold;
-}
-
-/* ===== マップ ===== */
 iframe{
   width:100%;
   height:300px;
   border-radius:10px;
-  margin-top:10px;
 }
 
-/* ===== フッター ===== */
 footer{
   background:#000;
   padding:20px;
   text-align:center;
   font-size:12px;
-  color:#aaa;
 }
 </style>
 </head>
@@ -129,28 +117,49 @@ footer{
 <body>
 
 <header>
-<div class="logo">KuRo</div>
+<h1>KuRo</h1>
+<p>中華酒楽食堂</p>
 </header>
+
+<!-- 強み -->
+<section class="section">
+<h2>選ばれる理由</h2>
+<div class="card">高火力で仕上げる本格中華</div>
+<div class="card">お酒に合う味付け</div>
+<div class="card">落ち着いた店内</div>
+</section>
 
 <!-- 人気メニュー -->
 <section class="section">
 <h2>人気メニュー</h2>
 
 <div class="card">
-<img src="https://picsum.photos/200/150?1" onclick="openModal(this)">
-<div>油淋鶏</div>
+<img src="https://picsum.photos/400/300?1" onclick="openModal(this)">
+油淋鶏 850円
 </div>
 
 <div class="card">
-<img src="https://picsum.photos/200/150?2" onclick="openModal(this)">
-<div>黒チャーハン</div>
+<img src="https://picsum.photos/400/300?2" onclick="openModal(this)">
+黒チャーハン 780円
 </div>
 
 <div class="card">
-<img src="https://picsum.photos/200/150?3" onclick="openModal(this)">
-<div>焼き餃子</div>
+<img src="https://picsum.photos/400/300?3" onclick="openModal(this)">
+焼き餃子 500円
 </div>
 
+</section>
+
+<!-- メニュー -->
+<section class="section">
+<h2>メニュー一覧</h2>
+<p>
+麻婆豆腐 800円<br>
+エビチリ 900円<br>
+青椒肉絲 850円<br>
+回鍋肉 800円<br>
+中華そば 700円
+</p>
 </section>
 
 <!-- ギャラリー -->
@@ -166,7 +175,14 @@ footer{
 
 </section>
 
-<!-- 店舗情報＋マップ -->
+<!-- お知らせ -->
+<section class="section">
+<h2>お知らせ</h2>
+<div class="card">新メニュー登場しました</div>
+<div class="card">アルバイト募集中！</div>
+</section>
+
+<!-- 店舗情報 -->
 <section class="section">
 <h2>店舗情報</h2>
 
@@ -184,10 +200,9 @@ footer{
 <h2>アルバイト募集</h2>
 
 <div class="job">
-<p>職種：ホール・キッチン</p>
 <p>時給：1,100円〜</p>
 <p>時間：17:00〜23:00</p>
-<p>待遇：まかないあり</p>
+<p>まかないあり</p>
 <p>未経験歓迎！</p>
 </div>
 
